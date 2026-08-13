@@ -64,15 +64,11 @@ async function uploadFile(pcoConfig, imageUrl) {
  * on every run — PCO has no reliable way to reuse a previously-attached image by ID.
  */
 export async function createEpisode({ pco: pcoConfig, title, dryRun }) {
-  let artId = null;
-
-  if (pcoConfig.artUrl) {
-    if (dryRun) {
-      artId = "DRY-RUN-ART-ID";
-    } else {
-      artId = await uploadFile(pcoConfig, pcoConfig.artUrl);
-    }
-  }
+  const artId = pcoConfig.artUrl
+    ? dryRun
+      ? "DRY-RUN-ART-ID"
+      : await uploadFile(pcoConfig, pcoConfig.artUrl)
+    : null;
 
   if (dryRun) {
     console.log("[dry run] Would create PCO episode:", {

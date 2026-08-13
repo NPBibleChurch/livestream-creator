@@ -32,7 +32,7 @@ export async function createBroadcast({
       title,
       scheduledStartTime,
       streamId: youtubeConfig.streamId,
-      privacyStatus: "public",
+      privacyStatus: youtubeConfig.privacyStatus,
     });
     return { broadcastId: "DRY-RUN-ID", watchUrl: "https://youtube.com/watch?v=DRY-RUN-ID" };
   }
@@ -47,7 +47,7 @@ export async function createBroadcast({
         scheduledStartTime,
       },
       status: {
-        privacyStatus: "public",
+        privacyStatus: youtubeConfig.privacyStatus,
         selfDeclaredMadeForKids: false,
       },
       contentDetails: {

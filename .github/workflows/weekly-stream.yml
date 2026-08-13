@@ -3,8 +3,8 @@ name: Weekly Stream Setup
 on:
   schedule:
     # Every Monday at 13:00 UTC (~9am US Eastern). Actions cron doesn't observe DST,
-    # so this drifts an hour twice a year — harmless, see README. The actual Sunday
-    # stream time is computed from TIMEZONE/START_TIME below and is always correct.
+    # so this drifts an hour twice a year — harmless, see README. The actual service
+    # day/time is computed from TIMEZONE/START_TIME/DAY_OF_WEEK below and is always correct.
     - cron: "0 13 * * 1"
   workflow_dispatch:
     inputs:
@@ -44,9 +44,14 @@ jobs:
 
           YOUTUBE_ENABLED: ${{ vars.YOUTUBE_ENABLED }}
           PCO_ENABLED: ${{ vars.PCO_ENABLED }}
+          YT_PRIVACY_STATUS: ${{ vars.YT_PRIVACY_STATUS }}
 
-          # Edit these directly (see README) if you want something other than the defaults.
-          TIMEZONE: America/Indiana/Indianapolis
-          START_TIME: "09:05"
-          YOUTUBE_TITLE_TEMPLATE: "Worship Service Live"
-          PCO_TITLE_TEMPLATE: "Worship Service Live"
+          # All schedule/title values below are optional — set them as repository Variables
+          # (Settings > Secrets and variables > Actions > Variables) rather than editing this
+          # file, so this workflow stays copy-pasteable across churches. Unset ones fall back
+          # to the defaults documented in the README / .env.example.
+          TIMEZONE: ${{ vars.TIMEZONE }}
+          START_TIME: ${{ vars.START_TIME }}
+          DAY_OF_WEEK: ${{ vars.DAY_OF_WEEK }}
+          YOUTUBE_TITLE_TEMPLATE: ${{ vars.YOUTUBE_TITLE_TEMPLATE }}
+          PCO_TITLE_TEMPLATE: ${{ vars.PCO_TITLE_TEMPLATE }}

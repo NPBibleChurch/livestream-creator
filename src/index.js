@@ -1,12 +1,12 @@
 import { config } from "./config.js";
-import { nextSunday, applyTemplate } from "./schedule.js";
+import { nextServiceDay, applyTemplate } from "./schedule.js";
 import { createBroadcast, setCategory, setThumbnail } from "./youtube.js";
 import { createEpisode } from "./pco.js";
 
 async function main() {
-  const startsAt = nextSunday(config.schedule.timezone, config.schedule.startTime);
+  const startsAt = nextServiceDay(config.schedule.timezone, config.schedule.startTime, config.schedule.dayOfWeek);
 
-  console.log(`Creating stream + episode for Sunday, ${startsAt.toFormat("LLLL d, yyyy 'at' h:mm a ZZZZ")}`);
+  console.log(`Creating stream + episode for ${startsAt.toFormat("cccc, LLLL d, yyyy 'at' h:mm a ZZZZ")}`);
   if (config.dryRun) console.log("Running in DRY RUN mode — no API calls will be made.\n");
 
   if (config.youtube.enabled) {
