@@ -1,0 +1,22 @@
+{
+  "name": "weekly-stream-automation",
+  "version": "1.0.0",
+  "description": "Creates the upcoming Sunday's YouTube livestream and a matching Planning Center Publishing episode",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "create-stream": "node src/index.js",
+    "create-stream:dry-run": "DRY_RUN=true node src/index.js",
+    "auth:youtube": "node scripts/get-youtube-refresh-token.js",
+    "list:youtube-streams": "node scripts/list-youtube-streams.js",
+    "list:pco-channels": "node scripts/list-pco-channels.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "googleapis": "^174.0.1",
+    "luxon": "^3.5.0"
+  }
+}
