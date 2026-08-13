@@ -60,4 +60,5 @@ This logs exactly what it would create on both platforms without calling either 
    `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`, `YT_STREAM_ID`, `PCO_APP_ID`, `PCO_SECRET`, `PCO_CHANNEL_ID`
    `YT_THUMBNAIL_URL` / `PCO_ART_URL` are plain public URLs, so they work the same from Actions as they do locally.
 3. Adjust `TIMEZONE`, `START_TIME`, and the title templates directly in `.github/workflows/weekly-stream.yml` if you want something other than the default (10:30 AM).
-4. The workflow runs automatically every Monday. You can also trigger it manually anytime from the **Actions** tab (`workflow_dispatch`) — useful for testing without waiting for Monday.
+4. The workflow ([.github/workflows/weekly-stream.yml](.github/workflows/weekly-stream.yml)) runs automatically every Monday. You can also trigger it manually anytime from the **Actions** tab (`workflow_dispatch`) — check the "Dry run" box there to log what would be created without calling either API, useful for testing without waiting for Monday.
+5. `YT_CATEGORY_ID`, `YOUTUBE_ENABLED`, and `PCO_ENABLED` are read from repository **Variables** (same Settings tab, next to Secrets) if you want to override them without editing the workflow file.

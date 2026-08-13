@@ -1,0 +1,52 @@
+name: Weekly Stream Setup
+
+on:
+  schedule:
+    # Every Monday at 13:00 UTC (~9am US Eastern). Actions cron doesn't observe DST,
+    # so this drifts an hour twice a year — harmless, see README. The actual Sunday
+    # stream time is computed from TIMEZONE/START_TIME below and is always correct.
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (log what would be created, without calling either API)"
+        type: boolean
+        default: false
+
+jobs:
+  create-stream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run create-stream
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_STREAM_ID: ${{ secrets.YT_STREAM_ID }}
+          YT_THUMBNAIL_URL: ${{ secrets.YT_THUMBNAIL_URL }}
+          YT_CATEGORY_ID: ${{ vars.YT_CATEGORY_ID }}
+
+          PCO_APP_ID: ${{ secrets.PCO_APP_ID }}
+          PCO_SECRET: ${{ secrets.PCO_SECRET }}
+          PCO_CHANNEL_ID: ${{ secrets.PCO_CHANNEL_ID }}
+          PCO_ART_URL: ${{ secrets.PCO_ART_URL }}
+
+          YOUTUBE_ENABLED: ${{ vars.YOUTUBE_ENABLED }}
+          PCO_ENABLED: ${{ vars.PCO_ENABLED }}
+
+          # Edit these directly (see README) if you want something other than the defaults.
+          TIMEZONE: America/Indiana/Indianapolis
+          START_TIME: "09:05"
+          YOUTUBE_TITLE_TEMPLATE: "Worship Service Live"
+          PCO_TITLE_TEMPLATE: "Worship Service Live"
