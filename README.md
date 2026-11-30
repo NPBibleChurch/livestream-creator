@@ -74,4 +74,4 @@ By default this targets the next **Sunday**, at **10:30** local time, in the **A
 
 - **Refresh token expiry**: separately from the Testing-mode 7-day expiry above, Google can also invalidate a refresh token if it goes unused for 6 months, or if you revoke app access. If the workflow starts failing with an auth error, just rerun `npm run auth:youtube`.
 
-<!-- Counter: 1 -->
+<!-- Counter: 2 -->
